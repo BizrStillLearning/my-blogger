@@ -1,62 +1,77 @@
 @import "tailwindcss";
 
 :root {
-    /* Base Color Tokens */
-    --blue-600: #2563eb;
-    --blue-900: #1e3a8a;
-    --slate-500: #64748b;
-    --slate-100: #f8fafc;
-
-    --accent: #2563eb;
-    --bg-main: #f8fafc;
-    --text-main: #1e3a8a;
-    --nav-bg: rgba(248, 250, 252, 0.8);
-    --text-muted: var(--slate-500);
-    --ring-color: rgba(37, 99, 235, 0.2);
+    --accent: #1d4ed8;
+    --accent-rgb: 29, 78, 216;
+    --bg-main: #fafafa;
+    --bg-surface: #f4f4f5;
+    --text-main: #18181b;
+    --text-main-rgb: 24, 24, 27;
+    --text-muted: #52525b;
+    --border-subtle: rgba(24, 24, 27, 0.1);
+    --nav-bg: #fafafa;
 }
 
 [data-theme='dark'] {
     --accent: #3b82f6;
-    --bg-main: #0f172a;
-    --text-main: #f1f5f9;
-    --nav-bg: rgba(15, 23, 42, 0.8);
-    --text-muted: #94a3b8;
-    --ring-color: rgba(59, 130, 246, 0.3);
+    --accent-rgb: 59, 130, 246;
+    --bg-main: #09090b;
+    --bg-surface: #111114;
+    --text-main: #f4f4f5;
+    --text-main-rgb: 244, 244, 245;
+    --text-muted: #a1a1aa;
+    --border-subtle: rgba(244, 244, 245, 0.1);
+    --nav-bg: #09090b;
 }
 
 [data-theme='nature'] {
     --accent: #10b981;
-    --bg-main: #061f1a;
+    --accent-rgb: 16, 185, 129;
+    --bg-main: #071713;
+    --bg-surface: #0d241e;
     --text-main: #ecfdf5;
-    --nav-bg: rgba(6, 31, 26, 0.8);
-    --text-muted: #6ee7b7;
-    --ring-color: rgba(16, 185, 129, 0.3);
+    --text-main-rgb: 236, 253, 245;
+    --text-muted: #a7f3d0;
+    --border-subtle: rgba(236, 253, 245, 0.12);
+    --nav-bg: #071713;
 }
 
-[data-theme='cyber'] {
-    --accent: #a855f7;
-    --bg-main: #120d2b;
-    --text-main: #f5f3ff;
-    --nav-bg: rgba(18, 13, 43, 0.8);
-    --text-muted: #a78bfa;
-    --ring-color: rgba(168, 85, 247, 0.3);
+[data-theme='warm'] {
+    --accent: #d97706;
+    --accent-rgb: 217, 119, 6;
+    --bg-main: #14110f;
+    --bg-surface: #1c1815;
+    --text-main: #f5f0eb;
+    --text-main-rgb: 245, 240, 235;
+    --text-muted: #a89f96;
+    --border-subtle: rgba(245, 240, 235, 0.1);
+    --nav-bg: #14110f;
 }
 
-* {
-    transition: background-color 0.8s cubic-bezier(0.23, 1, 0.32, 1),
-    color 0.8s cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
 }
 
 body {
     background-color: var(--bg-main);
     color: var(--text-main);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.grid-bg {
-    background-image:
-            linear-gradient(var(--accent) 1px, transparent 1px),
-            linear-gradient(90deg, var(--accent) 1px, transparent 1px);
-    background-size: 50px 50px;
-    opacity: 0.05; /* Dibuat sangat tipis agar elegan */
+.font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
