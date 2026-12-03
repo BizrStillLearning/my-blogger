@@ -54,7 +54,7 @@ const About = ({ isStandalone = false }) => {
         {
             id: 'um-surabaya',
             degree: 'S1 Teknik Informatika',
-            institution: isId ? 'UM Surabaya (2025 – Sekarang)' : 'UM Surabaya (2025 – Present)',
+            institution: isId ? 'UMSURA (2025 – Sekarang)' : 'UMSURA (2025 – Present)',
         },
         {
             id: 'annajiyah',
