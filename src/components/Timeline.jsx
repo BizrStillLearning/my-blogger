@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MapPin } from 'lucide-react';
+import { MapPin, ChevronRight } from 'lucide-react';
 
 const timelineItems = ['item1', 'item2'];
 
 const Timeline = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const isId = (i18n.language || 'en').startsWith('id');
+    const [selectedItem, setSelectedItem] = useState('item2');
 
     return (
         <section
@@ -22,26 +24,41 @@ const Timeline = () => {
                         {t('timeline.title')} {t('timeline.titleHighlight')}
                     </h2>
                     <p className="text-base" style={{ color: 'var(--text-muted)' }}>
-                        Academic milestones and engineering foundations.
+                        {isId
+                            ? 'Perjalanan akademik dan fondasi rekayasa perangkat lunak.'
+                            : 'Academic milestones and engineering foundations.'}
                     </p>
                 </div>
 
-                <div className="divide-y border-t border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                <div className="space-y-4">
                     {timelineItems.map((itemKey) => {
                         const tags = t(`timeline.items.${itemKey}.tags`, { returnObjects: true });
+                        const isSelected = selectedItem === itemKey;
                         return (
-                            <article
+                            <button
                                 key={itemKey}
-                                className="py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
-                                style={{ borderColor: 'var(--border-subtle)' }}
+                                type="button"
+                                onClick={() => setSelectedItem(itemKey)}
+                                className="w-full text-left p-6 md:p-8 rounded-lg border grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start transition-colors duration-150 cursor-pointer"
+                                style={{
+                                    borderColor: isSelected ? 'var(--accent)' : 'var(--border-subtle)',
+                                    backgroundColor: isSelected ? 'var(--bg-surface)' : 'transparent',
+                                }}
                             >
                                 <div className="md:col-span-4 space-y-1.5">
-                                    <p
-                                        className="text-sm font-mono font-semibold"
-                                        style={{ color: 'var(--accent)' }}
-                                    >
-                                        {t(`timeline.items.${itemKey}.year`)}
-                                    </p>
+                                    <div className="flex items-center justify-between md:justify-start gap-2">
+                                        <p
+                                            className="text-sm font-mono font-semibold"
+                                            style={{ color: 'var(--accent)' }}
+                                        >
+                                            {t(`timeline.items.${itemKey}.year`)}
+                                        </p>
+                                        <ChevronRight
+                                            size={15}
+                                            className={`md:hidden transition-transform duration-150 ${isSelected ? 'rotate-90' : ''}`}
+                                            style={{ color: 'var(--text-muted)' }}
+                                        />
+                                    </div>
                                     <div
                                         className="flex items-center gap-1.5 text-sm"
                                         style={{ color: 'var(--text-muted)' }}
@@ -83,7 +100,7 @@ const Timeline = () => {
                                                     style={{
                                                         borderColor: 'var(--border-subtle)',
                                                         color: 'var(--text-main)',
-                                                        backgroundColor: 'var(--bg-surface)',
+                                                        backgroundColor: 'var(--bg-main)',
                                                     }}
                                                 >
                                                     {tag}
@@ -92,7 +109,7 @@ const Timeline = () => {
                                         </div>
                                     )}
                                 </div>
-                            </article>
+                            </button>
                         );
                     })}
                 </div>

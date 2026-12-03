@@ -11,7 +11,7 @@ const hobbyConfig = [
     { id: 'film', index: '04', icon: Film },
 ];
 
-const HobbyCard = ({ data, onClick }) => {
+const HobbyCard = ({ data, onClick, isId }) => {
     const { t } = useTranslation();
     const itemKey = data.id;
     const Icon = data.icon;
@@ -59,18 +59,25 @@ const HobbyCard = ({ data, onClick }) => {
                     {t(`hobbySection.items.${itemKey}.title`)}
                 </h3>
                 <p
-                    className="text-sm leading-relaxed"
+                    className="text-sm leading-relaxed mb-4"
                     style={{ color: 'var(--text-muted)' }}
                 >
                     {t(`hobbySection.items.${itemKey}.description`)}
                 </p>
+                <span
+                    className="text-xs font-mono inline-flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity"
+                    style={{ color: 'var(--accent)' }}
+                >
+                    {isId ? 'Buka detail' : 'Open detail'} →
+                </span>
             </div>
         </button>
     );
 };
 
 const Hobby = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const isId = (i18n.language || 'en').startsWith('id');
     const [activeHobby, setActiveHobby] = useState(null);
 
     return (
@@ -88,7 +95,9 @@ const Hobby = () => {
                         {t('hobbySection.title')} {t('hobbySection.titleHighlight')}
                     </h2>
                     <p className="text-base" style={{ color: 'var(--text-muted)' }}>
-                        Select any area to inspect stats, collections, and curated favorites.
+                        {isId
+                            ? 'Pilih salah satu bidang untuk melihat statistik, koleksi, dan daftar favorit.'
+                            : 'Select any area to inspect stats, collections, and curated favorites.'}
                     </p>
                 </div>
 
@@ -97,6 +106,7 @@ const Hobby = () => {
                         <HobbyCard
                             key={hobby.id}
                             data={hobby}
+                            isId={isId}
                             onClick={setActiveHobby}
                         />
                     ))}
